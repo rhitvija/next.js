@@ -3,7 +3,7 @@ export default function Hero() {
         <>
         <div className="container1" style={{ height: "70vh" }}>
   <div className="d-flex justify-content-center align-items-center flex-column">
-    <h1 style={{ fontWeight: "bolder", fontSize: "50px", marginTop: "120px" }}>Plan work that</h1>
+    <h1 style={{ fontWeight: "bolder", fontSize: "50px", marginTop: "120px" }}>new changes that</h1>
 
     <h1 style={{ fontWeight: "bolder", fontSize: "50px" }}>actually gets finished</h1>
 
