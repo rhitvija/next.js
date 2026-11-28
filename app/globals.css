@@ -1,0 +1,80 @@
+/* Use the Geist fonts loaded in app/layout.tsx (Bootstrap supplies the fallbacks) */
+body {
+  font-family: var(--font-geist-sans), var(--bs-body-font-family);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-geist-mono), var(--bs-font-monospace);
+}
+
+/* ------------------------------------------------------------------
+   Details-based accordion (no Bootstrap JavaScript required)
+
+   Bootstrap's accordion styles target <button> + collapse markup.
+   This version uses the native <details>/<summary> elements, so it
+   needs the header and icon styles below.
+------------------------------------------------------------------- */
+
+.accordion > .accordion-item > .accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: var(--bs-accordion-btn-padding-y) var(--bs-accordion-btn-padding-x);
+  margin-bottom: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--bs-accordion-btn-color);
+  text-align: left;
+  background-color: var(--bs-accordion-btn-bg);
+  cursor: pointer;
+  list-style: none;
+  transition: var(--bs-accordion-transition);
+}
+
+/* Hide the native disclosure triangle */
+.accordion > .accordion-item > .accordion-header::-webkit-details-marker {
+  display: none;
+}
+
+.accordion > .accordion-item > .accordion-header::marker {
+  content: "";
+}
+
+.accordion > .accordion-item > .accordion-header:focus-visible {
+  position: relative;
+  z-index: 3;
+  outline: 0;
+  box-shadow: var(--bs-accordion-btn-focus-box-shadow);
+}
+
+/* Open item */
+.accordion > .accordion-item[open] > .accordion-header {
+  color: var(--bs-accordion-active-color);
+  background-color: var(--bs-accordion-active-bg);
+  box-shadow: inset 0 calc(-1 * var(--bs-accordion-border-width)) 0
+    var(--bs-accordion-border-color);
+}
+
+/* Chevron icon */
+.accordion-icon {
+  flex: 0 0 auto;
+  width: var(--bs-accordion-btn-icon-width);
+  height: var(--bs-accordion-btn-icon-width);
+  transition: var(--bs-accordion-btn-icon-transition);
+}
+
+.accordion > .accordion-item[open] > .accordion-header .accordion-icon {
+  transform: var(--bs-accordion-btn-icon-transform);
+}
+
+/* Keep the first header inside the item's rounded corners */
+.accordion > .accordion-item:first-of-type > .accordion-header {
+  border-top-left-radius: var(--bs-accordion-inner-border-radius);
+  border-top-right-radius: var(--bs-accordion-inner-border-radius);
+}
